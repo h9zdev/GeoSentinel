@@ -267,6 +267,7 @@ Below is a list of APIs used in GeoSentinel and where to obtain your API keys:
 -   🤗 [Hugging Face](https://huggingface.co/) - AI models and inference.
 -   🤖 [OpenRouter](https://openrouter.ai/) - Unified AI model gateway.
 -   🦈 [OrcaRouter](https://www.orcarouter.ai/) - AI model gateway with built-in zero-trust security for agents.
+-   🛡️ [Nodecode](https://nodecode.ai/docs/cyber) - OpenAI-compatible Cyber v1 API for security and OSINT analysis with zero data retention.
 -   📡 [OpenSky Network](https://opensky-network.org/) - Flight metadata and routing.
 -   🌐 [MyMemory Translation](https://mymemory.translated.net/) - Free translation services.
 -   🐦 [Twitter/X API](https://developer.twitter.com/) - Social media OSINT.
