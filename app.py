@@ -152,6 +152,7 @@ NEWS_API_KEY      = os.environ.get("NEWS_API_KEY",      "")
 OPENROUTER_API_KEY= os.environ.get("OPENROUTER_API_KEY","")
 ORCAROUTER_API_KEY= os.environ.get("ORCAROUTER_API_KEY","")
 NODECODE_API_KEY  = os.environ.get("NODECODE_API_KEY",  "")
+HOPSCOTCH_API_KEY = os.environ.get("HOPSCOTCH_API_KEY", "")
 HIGHSIGHT_API_KEY = os.environ.get("HIGHSIGHT_API_KEY", "")
 NASA_API_KEY      = os.environ.get("NASA_API_KEY",      "")
 HF_TOKEN = ""    
@@ -814,8 +815,8 @@ def _call_ai_gateway(api_key, endpoint, model, context):
 
 def analyze_with_ai(context):
     """
-    Use OrcaRouter, Nodecode, or OpenRouter to analyze geopolitical context
-    and sentiment.
+    Use OrcaRouter, Nodecode, Hopscotch, or OpenRouter to analyze geopolitical
+    context and sentiment.
     """
     # OrcaRouter — OpenAI-compatible gateway with gateway-level security.
     if ORCAROUTER_API_KEY and "placeholder" not in ORCAROUTER_API_KEY:
@@ -835,6 +836,18 @@ def analyze_with_ai(context):
             NODECODE_API_KEY,
             "https://api.nodecode.ai/v1/chat/completions",
             "nodecode-cyber-v1",
+            context,
+        )
+        if text:
+            return text
+        return "ANALYSIS_OFFLINE: Connectivity to Neural Core interrupted."
+
+    # Hopscotch - OpenAI-compatible LLM router; model ids are provider/model.
+    if HOPSCOTCH_API_KEY and "placeholder" not in HOPSCOTCH_API_KEY:
+        text = _call_ai_gateway(
+            HOPSCOTCH_API_KEY,
+            "https://api.hopscotchlabs.ai/v1/chat/completions",
+            "google-aistudio/gemini-3.1-flash-lite",
             context,
         )
         if text:
