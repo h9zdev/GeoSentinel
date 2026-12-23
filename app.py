@@ -869,7 +869,7 @@ def get_market_data():
     """
     try:
         # 1. Crypto from CoinGecko (Free API)
-        crypto_res = requests.get('https://api.coingecko.org/api/v3/simple/price?ids=bitcoin,ethereum,solana,cardano,ripple,polkadot,dogecoin,binancecoin,chainlink,matic-network&vs_currencies=usd&include_24hr_change=true', timeout=5)
+        crypto_res = requests.get('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana,cardano,ripple,polkadot,dogecoin,binancecoin,chainlink,matic-network,nano&vs_currencies=usd&include_24hr_change=true', timeout=5)
         crypto_data = crypto_res.json() if crypto_res.status_code == 200 else {}
 
         # 2. Commodities (Placeholder if no API key provided)
