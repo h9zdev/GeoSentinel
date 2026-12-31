@@ -153,6 +153,7 @@ OPENROUTER_API_KEY= os.environ.get("OPENROUTER_API_KEY","")
 ORCAROUTER_API_KEY= os.environ.get("ORCAROUTER_API_KEY","")
 NODECODE_API_KEY  = os.environ.get("NODECODE_API_KEY",  "")
 HOPSCOTCH_API_KEY = os.environ.get("HOPSCOTCH_API_KEY", "")
+AIAPI_NETWORK_API_KEY = os.environ.get("AIAPI_NETWORK_API_KEY", "")
 HIGHSIGHT_API_KEY = os.environ.get("HIGHSIGHT_API_KEY", "")
 NASA_API_KEY      = os.environ.get("NASA_API_KEY",      "")
 HF_TOKEN = ""    
@@ -815,7 +816,7 @@ def _call_ai_gateway(api_key, endpoint, model, context):
 
 def analyze_with_ai(context):
     """
-    Use OrcaRouter, Nodecode, Hopscotch, or OpenRouter to analyze geopolitical
+    Use OrcaRouter, Nodecode, Hopscotch, OpenRouter, or AI API to analyze geopolitical
     context and sentiment.
     """
     # OrcaRouter — OpenAI-compatible gateway with gateway-level security.
@@ -855,6 +856,17 @@ def analyze_with_ai(context):
         return "ANALYSIS_OFFLINE: Connectivity to Neural Core interrupted."
 
     if not OPENROUTER_API_KEY or "placeholder" in OPENROUTER_API_KEY:
+        # AI API (aiapi.network) - used when no other AI key is set.
+        if AIAPI_NETWORK_API_KEY and "placeholder" not in AIAPI_NETWORK_API_KEY:
+            text = _call_ai_gateway(
+                AIAPI_NETWORK_API_KEY,
+                "https://api.aiapi.network/v1/chat/completions",
+                "deepseek-v4.1-flash",
+                context,
+            )
+            if text:
+                return text
+            return "ANALYSIS_OFFLINE: Connectivity to Neural Core interrupted."
         return "ANALYSIS_OFFLINE: Connectivity to Neural Core interrupted (Missing API Key)."
 
     text = _call_ai_gateway(
