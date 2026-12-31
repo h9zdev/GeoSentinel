@@ -55,6 +55,7 @@ OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
 ORCAROUTER_API_KEY = os.getenv("ORCAROUTER_API_KEY")
 NODECODE_API_KEY = os.getenv("NODECODE_API_KEY")
 HOPSCOTCH_API_KEY = os.getenv("HOPSCOTCH_API_KEY")
+AIAPI_NETWORK_API_KEY = os.getenv("AIAPI_NETWORK_API_KEY")
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = 'secret-key'
@@ -831,7 +832,7 @@ def _call_ai_gateway(api_key, endpoint, model, context):
 
 def analyze_with_ai(context):
     """
-    Use OrcaRouter, Nodecode, Hopscotch, or OpenRouter to analyze geopolitical
+    Use OrcaRouter, Nodecode, Hopscotch, OpenRouter, or AI API to analyze geopolitical
     context and sentiment.
     """
     # OrcaRouter — OpenAI-compatible gateway with gateway-level security.
@@ -871,6 +872,16 @@ def analyze_with_ai(context):
         return f"AI_SIMULATION: Based on intercepted signals, tensions in this sector are currently {random.choice(['elevated', 'stable', 'volatile'])}. Strategic nodes show pattern {random.randint(100,999)}."
 
     if not OPENROUTER_API_KEY or "placeholder" in OPENROUTER_API_KEY:
+        # AI API (aiapi.network) - used when no other AI key is set.
+        if AIAPI_NETWORK_API_KEY and "placeholder" not in AIAPI_NETWORK_API_KEY:
+            text = _call_ai_gateway(
+                AIAPI_NETWORK_API_KEY,
+                "https://api.aiapi.network/v1/chat/completions",
+                "deepseek-v4.1-flash",
+                context,
+            )
+            if text:
+                return text
         # Fallback to deterministic patterns if no key
         return f"AI_SIMULATION: Based on intercepted signals, tensions in this sector are currently {random.choice(['elevated', 'stable', 'volatile'])}. Strategic nodes show pattern {random.randint(100,999)}."
 
